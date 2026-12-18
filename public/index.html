@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna AI Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside id="sidebar" class="sidebar" aria-label="Conversations">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <span>Luna AI Studio</span>
+                </div>
+                <button id="newChatBtn" class="btn-primary" type="button">+ New Chat</button>
+            </div>
+
+            <div class="sidebar-section-label">Conversations</div>
+            <ul id="conversationList" class="conversation-list"></ul>
+
+            <div class="sidebar-footer">
+                <div id="apiStatus" class="api-status">Checking connection...</div>
+            </div>
+        </aside>
+
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+        <main class="chat-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Toggle sidebar">
+                        ☰
+                    </button>
+                    <h1 id="chatTitle" class="chat-title">New Chat</h1>
+                </div>
+
+                <div class="topbar-controls">
+                    <label class="control-group" for="modelSelect">
+                        <span>Model</span>
+                        <select id="modelSelect">
+                            <option value="gpt-6-luna" selected>gpt-6-luna</option>
+                            <option value="gpt-6-sol">gpt-6-sol</option>
+                            <option value="gpt-6.3-astra">gpt-6.3-astra</option>
+                            <option value="gpt-5.6-luna">gpt-5.6-luna</option>
+                        </select>
+                    </label>
+                    <button id="instructionsToggleBtn" class="btn-secondary" type="button">
+                        System Prompt
+                    </button>
+                </div>
+            </header>
+
+            <section id="instructionsPanel" class="instructions-panel hidden">
+                <label for="instructionsInput" class="instructions-label">
+                    System Instructions (optional, guides assistant behavior for this chat)
+                </label>
+                <textarea
+                    id="instructionsInput"
+                    rows="2"
+                    placeholder="e.g., You are a concise TypeScript mentor. Explain clearly with short examples."
+                ></textarea>
+            </section>
+
+            <section id="messagesContainer" class="messages-container" aria-live="polite">
+                <div id="welcomeView" class="welcome-view">
+                    <div class="welcome-badge">OpenAI Responses API • Streaming + Memory</div>
+                    <h2>How can I help you today?</h2>
+                    <p>Ask anything, write code, brainstorm ideas, or continue multi-turn conversations.</p>
+                    <div class="starter-grid">
+                        <button class="starter-card" type="button" data-prompt="Explain Artificial Intelligence in simple terms with 3 real-world examples.">
+                            <strong>Explain AI simply</strong>
+                            <span>Concepts & 3 real-world examples</span>
+                        </button>
+                        <button class="starter-card" type="button" data-prompt="Write a clean TypeScript function with retry + exponential backoff for fetch requests.">
+                            <strong>TypeScript helper</strong>
+                            <span>Retry with exponential backoff</span>
+                        </button>
+                        <button class="starter-card" type="button" data-prompt="Help me plan a 7-day learning roadmap for mastering Node.js and API design.">
+                            <strong>Learning roadmap</strong>
+                            <span>7-day Node.js & API plan</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="composer-wrap">
+                <form id="chatForm" class="composer">
+                    <textarea
+                        id="promptInput"
+                        rows="1"
+                        placeholder="Message gpt-6-luna... (Enter to send, Shift+Enter for new line)"
+                        autocomplete="off"
+                    ></textarea>
+                    <div class="composer-actions">
+                        <button id="stopBtn" class="btn-danger hidden" type="button">Stop</button>
+                        <button id="sendBtn" class="btn-send" type="submit">Send</button>
+                    </div>
+                </form>
+                <div class="composer-hint">Multi-turn memory is active per conversation.</div>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
